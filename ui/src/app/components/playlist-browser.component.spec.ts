@@ -37,7 +37,7 @@ describe('PlaylistBrowserComponent', () => {
 
   const addButton = (el: HTMLElement) =>
     Array.from(el.querySelectorAll('.modal-footer button')).find((b) =>
-      b.textContent?.includes('Add selected'),
+      b.textContent?.includes('Afegeix la selecció'),
     ) as HTMLButtonElement;
 
   beforeEach(async () => {
@@ -61,7 +61,7 @@ describe('PlaylistBrowserComponent', () => {
   it('renders the title, entry count, entries and durations', () => {
     const el = setup(of(okResult)).nativeElement as HTMLElement;
     expect(el.querySelector('.modal-title')?.textContent).toContain('My Playlist');
-    expect(el.querySelector('.modal-title')?.textContent).toContain('3 entries');
+    expect(el.querySelector('.modal-title')?.textContent).toContain('3 elements');
     const rows = el.querySelectorAll('tbody tr');
     expect(rows.length).toBe(3);
     expect(rows[0].textContent).toContain('First');
@@ -74,11 +74,11 @@ describe('PlaylistBrowserComponent', () => {
 
   it('shows a spinner while loading', () => {
     const el = setup(new Observable<BrowseResult>(() => undefined)).nativeElement as HTMLElement;
-    expect(el.textContent).toContain('Loading entries');
+    expect(el.textContent).toContain('Carregant elements');
     expect(addButton(el).disabled).toBe(true);
   });
 
-  it('starts with nothing checked and Add selected disabled', () => {
+  it('starts with nothing checked and Afegeix la selecció disabled', () => {
     const el = setup(of(okResult)).nativeElement as HTMLElement;
     const boxes = el.querySelectorAll<HTMLInputElement>('tbody input[type="checkbox"]');
     expect(boxes.length).toBe(3);
@@ -124,7 +124,7 @@ describe('PlaylistBrowserComponent', () => {
     } as Download);
     const el = setup(of(okResult)).nativeElement as HTMLElement;
     const rows = el.querySelectorAll('tbody tr');
-    expect(rows[0].querySelector('.badge')?.textContent).toContain('Downloaded');
+    expect(rows[0].querySelector('.badge')?.textContent).toContain('Descarregat');
     expect(rows[1].querySelector('.badge')).toBeNull();
     expect(rows[2].querySelector('.badge')).not.toBeNull();
   });

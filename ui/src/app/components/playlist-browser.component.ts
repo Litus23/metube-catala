@@ -29,18 +29,18 @@ type BrowseRow = BrowseEntry & Checkable;
     <div class="modal-header">
       <h5 class="modal-title text-break">
         @if (loaded) {
-          {{ playlistTitle || 'Browse' }}
+          {{ playlistTitle || 'Explora' }}
           <small class="text-body-secondary fs-6 ms-1">
-            ({{ rows.size }} {{ rows.size === 1 ? 'entry' : 'entries' }})
+            ({{ rows.size }} {{ rows.size === 1 ? 'element' : 'elements' }})
           </small>
         } @else {
-          Browse
+          Explora
         }
       </h5>
       <button
         type="button"
         class="btn-close"
-        aria-label="Close"
+        aria-label="Tanca"
         (click)="activeModal.dismiss()"
       ></button>
     </div>
@@ -48,12 +48,12 @@ type BrowseRow = BrowseEntry & Checkable;
       @if (loading) {
         <div class="d-flex align-items-center gap-2">
           <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-          <span>Loading entries…</span>
+          <span>Carregant elements…</span>
         </div>
       } @else if (errorMsg) {
         <div class="alert alert-danger mb-0" role="alert">{{ errorMsg }}</div>
       } @else if (rows.size === 0) {
-        <p class="text-body-secondary mb-0">No entries found.</p>
+        <p class="text-body-secondary mb-0">No s’ha trobat cap element.</p>
       } @else {
         <table class="table table-sm align-middle mb-0">
           <thead>
@@ -66,8 +66,8 @@ type BrowseRow = BrowseEntry & Checkable;
                   (changed)="selectionChanged($event)"
                 />
               </th>
-              <th scope="col">Title</th>
-              <th scope="col" class="text-end" style="width: 6rem;">Duration</th>
+              <th scope="col">Títol</th>
+              <th scope="col" class="text-end" style="width: 6rem;">Durada</th>
             </tr>
           </thead>
           <tbody>
@@ -85,7 +85,7 @@ type BrowseRow = BrowseEntry & Checkable;
                     >{{ row[1].title || row[1].url }}</a
                   >
                   @if (isDownloaded(row[1])) {
-                    <span class="badge bg-success ms-2">Downloaded</span>
+                    <span class="badge bg-success ms-2">Descarregat</span>
                   }
                 </td>
                 <td class="text-end text-nowrap">{{ formatDuration(row[1].duration) }}</td>
@@ -97,7 +97,7 @@ type BrowseRow = BrowseEntry & Checkable;
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-outline-secondary" (click)="activeModal.dismiss()">
-        Cancel
+        Cancel·la
       </button>
       <button
         type="button"
@@ -105,7 +105,7 @@ type BrowseRow = BrowseEntry & Checkable;
         [disabled]="!loaded || selectedCount === 0"
         (click)="addSelected()"
       >
-        Add selected ({{ selectedCount }})
+        Afegeix la selecció ({{ selectedCount }})
       </button>
     </div>
   `,
@@ -137,7 +137,7 @@ export class PlaylistBrowserComponent implements OnInit {
       .subscribe((result) => {
         this.loading = false;
         if (result.status === 'error') {
-          this.errorMsg = result.msg || 'Failed to load entries';
+          this.errorMsg = result.msg || 'No s’han pogut carregar els elements';
         } else {
           this.playlistTitle = result.title ?? '';
           this.rows = new Map(

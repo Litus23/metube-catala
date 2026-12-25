@@ -65,7 +65,7 @@ export class ToastService {
    * Show a confirmation toast with confirm/cancel actions. Resolves true when
    * confirmed, false when cancelled or auto-dismissed.
    */
-  confirm(message: string, confirmLabel = 'OK', cancelLabel = 'Cancel'): Promise<boolean> {
+  confirm(message: string, confirmLabel = 'D’acord', cancelLabel = 'Cancel·la'): Promise<boolean> {
     return this.choose(message, [
       { label: cancelLabel, value: false },
       { label: confirmLabel, value: true, primary: true },

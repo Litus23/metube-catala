@@ -28,7 +28,7 @@ import { ToastService } from '../services/toast.service';
         </div>
         @if (!toast.actions) {
           <button type="button" class="btn-close btn-close-white me-2 m-auto"
-            aria-label="Close" (click)="toasts.dismiss(toast.id)"></button>
+            aria-label="Tanca" (click)="toasts.dismiss(toast.id)"></button>
         }
       </div>
       @if (toast.actions) {

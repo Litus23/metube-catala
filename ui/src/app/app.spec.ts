@@ -238,7 +238,7 @@ describe('App', () => {
     await Promise.resolve();
     TestBed.inject(ApplicationRef).tick();
     const boxes = Array.from(
-      fixture.nativeElement.querySelectorAll('input[placeholder^="Enter video"]') as NodeListOf<HTMLInputElement>,
+      fixture.nativeElement.querySelectorAll('input[placeholder^="Enganxa l’URL"]') as NodeListOf<HTMLInputElement>,
     );
     expect(boxes.length).toBe(2);
     expect(boxes.every((box) => !box.disabled)).toBe(true);
@@ -387,7 +387,7 @@ describe('App', () => {
       result.next({ status: 'ok' });
       fixture.detectChanges();
       expect(fixture.nativeElement.querySelector('label[for="cookie-upload"] .spinner-border')).toBeNull();
-      expect(cookieStatusText(fixture)).toBe('Cookies active');
+      expect(cookieStatusText(fixture)).toBe('Galetes actives');
     });
 
     it('renders the cookie status after deleting cookies', () => {
@@ -395,12 +395,12 @@ describe('App', () => {
       downloads.getCookieStatus = () => of({ status: 'ok', has_cookies: hasCookies });
       const fixture = TestBed.createComponent(App);
       fixture.detectChanges();
-      expect(cookieStatusText(fixture)).toBe('Cookies active');
+      expect(cookieStatusText(fixture)).toBe('Galetes actives');
 
       hasCookies = false;
       fixture.componentInstance.deleteCookies();
       fixture.detectChanges();
-      expect(cookieStatusText(fixture)).toBe('No cookies configured');
+      expect(cookieStatusText(fixture)).toBe('No hi ha galetes configurades');
     });
 
     it('renders the version footer once the version arrives', () => {
@@ -558,7 +558,7 @@ describe('App', () => {
       app.ytdlOptionsOverrides = '{nope';
       app.browsePlaylist();
       expect(openSpy).not.toHaveBeenCalled();
-      expect(errorSpy).toHaveBeenCalledWith('Custom yt-dlp options must be valid JSON');
+      expect(errorSpy).toHaveBeenCalledWith('Les opcions personalitzades de yt-dlp han de ser JSON vàlid');
     });
 
     it('refuses to open when chapter splitting lacks a section number', () => {
@@ -567,7 +567,7 @@ describe('App', () => {
       app.chapterTemplate = '%(title)s.%(ext)s';
       app.browsePlaylist();
       expect(openSpy).not.toHaveBeenCalled();
-      expect(errorSpy).toHaveBeenCalledWith('Chapter template must include %(section_number)');
+      expect(errorSpy).toHaveBeenCalledWith('La plantilla de capítols ha d’incloure %(section_number)');
     });
 
     it('queues each picked url with the form settings and reports once', async () => {
@@ -584,7 +584,7 @@ describe('App', () => {
       ]);
       expect((addSpy.mock.calls[0][0] as AddDownloadPayload).quality).toBe('720');
       expect(infoSpy).toHaveBeenCalledTimes(1);
-      expect(infoSpy).toHaveBeenCalledWith('Queued 2 items');
+      expect(infoSpy).toHaveBeenCalledWith('En cua: 2 elements');
       expect(errorSpy).not.toHaveBeenCalled();
       // The URL box is left alone so the user can browse again.
       expect(app.addUrl).toBe(' https://example.com/playlist ');
@@ -593,7 +593,7 @@ describe('App', () => {
     it('uses the singular for one item', async () => {
       const { app, infoSpy } = setup(Promise.resolve(['https://example.com/a']));
       app.browsePlaylist();
-      await vi.waitFor(() => expect(infoSpy).toHaveBeenCalledWith('Queued 1 item'));
+      await vi.waitFor(() => expect(infoSpy).toHaveBeenCalledWith('En cua: 1 element'));
     });
 
     it('reports partial failures with counts and the first error', async () => {
@@ -613,7 +613,7 @@ describe('App', () => {
       app.browsePlaylist();
       await vi.waitFor(() => expect(errorSpy).toHaveBeenCalled());
       expect(errorSpy).toHaveBeenCalledTimes(1);
-      expect(errorSpy).toHaveBeenCalledWith('Queued 1 of 3; 2 failed: bad b');
+      expect(errorSpy).toHaveBeenCalledWith('En cua: 1 de 3; 2 errors: bad b');
       expect(infoSpy).not.toHaveBeenCalled();
     });
 
@@ -654,8 +654,8 @@ describe('App', () => {
     fixture.detectChanges();
 
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.textContent).toContain('Waiting for stream');
-    expect(root.textContent).toContain('starts in');
+    expect(root.textContent).toContain('Esperant l’emissió');
+    expect(root.textContent).toContain('comença d’aquí a');
   });
 
   it('enables the Downloading toolbar once a row is ticked', async () => {
@@ -666,7 +666,7 @@ describe('App', () => {
     await new Promise((resolve) => setTimeout(resolve));
     const root = fixture.nativeElement as HTMLElement;
     const cancelSelected = () =>
-      Array.from(root.querySelectorAll('button')).find((b) => b.textContent?.includes('Cancel selected'))!;
+      Array.from(root.querySelectorAll('button')).find((b) => b.textContent?.includes('Cancel·la la selecció'))!;
     expect(cancelSelected().disabled).toBe(true);
 
     const box = root.querySelector<HTMLInputElement>('app-downloading-section tbody input[type=checkbox]')!;
@@ -683,7 +683,7 @@ describe('App', () => {
     await new Promise((resolve) => setTimeout(resolve));
     const root = fixture.nativeElement as HTMLElement;
     const clearSelected = () =>
-      Array.from(root.querySelectorAll('button')).find((b) => b.textContent?.includes('Clear selected'))!;
+      Array.from(root.querySelectorAll('button')).find((b) => b.textContent?.includes('Treu la selecció de la llista'))!;
     expect(clearSelected().disabled).toBe(true);
 
     root.querySelector<HTMLInputElement>('app-completed-section tbody input[type=checkbox]')!.click();
@@ -701,7 +701,7 @@ describe('App', () => {
     const root = fixture.nativeElement as HTMLElement;
     const headers = Array.from(root.querySelectorAll('app-completed-section thead th'))
       .map((th) => th.textContent?.trim());
-    const column = headers.indexOf('Duration');
+    const column = headers.indexOf('Durada');
     expect(column).toBeGreaterThan(-1);
 
     const cellFor = (title: string) => {
@@ -1055,7 +1055,7 @@ describe('App', () => {
     app.titleRegex = '[';
     app.addSubscription();
     expect(subs.subscribeCalls.length).toBe(0);
-    expect(errorSpy).toHaveBeenCalledWith('Invalid subscription title filter (regex)');
+    expect(errorSpy).toHaveBeenCalledWith('Filtre de títols de subscripció no vàlid (expressió regular)');
     errorSpy.mockRestore();
   });
 
@@ -1159,7 +1159,7 @@ describe('App', () => {
       downloads.queueChanged.next();
       fixture.detectChanges();
 
-      expect((fixture.nativeElement as HTMLElement).textContent).toContain('Post-processing');
+      expect((fixture.nativeElement as HTMLElement).textContent).toContain('Processant el fitxer');
       expect(fixture.componentInstance.activeDownloads).toBe(1);
       expect(fixture.componentInstance.queuedDownloads).toBe(0);
     });
@@ -1199,20 +1199,20 @@ describe('App', () => {
     it('hides Start for a queued row but keeps it for a pending one', () => {
       const queued = render('queued');
       expect(
-        (queued.nativeElement as HTMLElement).querySelector('[aria-label="Start download for Test"]')
+        (queued.nativeElement as HTMLElement).querySelector('[aria-label="Inicia la descàrrega de Test"]')
       ).toBeNull();
 
       downloads.queue.clear();
 
       const pending = render('pending');
       expect(
-        (pending.nativeElement as HTMLElement).querySelector('[aria-label="Start download for Test"]')
+        (pending.nativeElement as HTMLElement).querySelector('[aria-label="Inicia la descàrrega de Test"]')
       ).not.toBeNull();
     });
 
     it('says why the row is idle and counts it as queued', () => {
       const fixture = render('queued');
-      expect((fixture.nativeElement as HTMLElement).textContent).toContain('Queued');
+      expect((fixture.nativeElement as HTMLElement).textContent).toContain('En cua');
       expect(fixture.componentInstance.queuedDownloads).toBe(1);
       expect(fixture.componentInstance.activeDownloads).toBe(0);
     });
@@ -1250,9 +1250,9 @@ describe('App', () => {
       await app.clearFailedDownloads();
 
       expect(confirmSpy).toHaveBeenCalledWith(
-        'Clear 2 failed downloads? Their URLs are not kept anywhere else, so retrying later means finding them again.',
-        'Clear',
-        'Cancel',
+        'Treure 2 descàrregues fallides? Les seves URL no es conserven enlloc més; per tant, si ho vols tornar a provar, les hauràs de cercar de nou.',
+        'Treu',
+        'Cancel·la',
       );
       expect(delSpy).toHaveBeenCalledWith('done', ['u1', 'u2'], undefined);
     });
@@ -1264,7 +1264,7 @@ describe('App', () => {
 
       await app.clearFailedDownloads();
 
-      expect(confirmSpy.mock.calls[0][0]).toMatch(/^Clear the failed download\? Its URL is not kept/);
+      expect(confirmSpy.mock.calls[0][0]).toMatch(/^Treure la descàrrega fallida\? La seva URL no es conserva/);
     });
 
     it('asks nothing when there is nothing to clear', async () => {
@@ -1466,7 +1466,7 @@ describe('App', () => {
       await app.clearCompletedDownloads();
 
       expect(chooseSpy).toHaveBeenCalledTimes(1);
-      expect(chooseSpy.mock.calls[0][0]).toContain('2 items');
+      expect(chooseSpy.mock.calls[0][0]).toContain('2 elements');
       expect(delSpy).toHaveBeenCalledTimes(1);
       expect(delSpy).toHaveBeenCalledWith('done', ['u1', 'u2'], true);
     });

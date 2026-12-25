@@ -86,7 +86,7 @@ describe('SubscriptionsSectionComponent', () => {
     subs.subscriptionsChanged.next();
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Sub b');
-    expect(fixture.nativeElement.textContent).toContain('Paused');
+    expect(fixture.nativeElement.textContent).toContain('En pausa');
   });
 
   it('renames a subscription and closes the inline editor', () => {
@@ -113,7 +113,7 @@ describe('SubscriptionsSectionComponent', () => {
 
     expect(subs.updateCalls.length).toBe(0);
     expect(section.editingNameId).toBe('sub1');
-    expect(errorSpy).toHaveBeenCalledWith('Subscription name must not be empty');
+    expect(errorSpy).toHaveBeenCalledWith('El nom de la subscripció no pot estar buit');
   });
 
   it('drops selections of subscriptions that are gone', () => {

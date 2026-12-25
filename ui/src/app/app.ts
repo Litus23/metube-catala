@@ -302,9 +302,9 @@ export class App implements AfterViewInit, OnInit, OnDestroy {
       next: (data:any) => {
         if (data['success']){
           const date = new Date(data['update_time'] * 1000);
-          this.ytDlpOptionsUpdateTime=date.toLocaleString();
+          this.ytDlpOptionsUpdateTime=date.toLocaleString('ca-ES');
         }else{
-          this.toasts.error("Error reloading yt-dlp options: " + data['msg']);
+          this.toasts.error("Error en recarregar les opcions de yt-dlp: " + data['msg']);
         }
         this.cdr.markForCheck();
       }
@@ -385,11 +385,11 @@ export class App implements AfterViewInit, OnInit, OnDestroy {
     try {
       const parsed = JSON.parse(trimmed);
       if (!parsed || Array.isArray(parsed) || typeof parsed !== 'object') {
-        this.toasts.error('Custom yt-dlp options must be a JSON object');
+        this.toasts.error('Les opcions personalitzades de yt-dlp han de ser un objecte JSON');
         return false;
       }
     } catch {
-      this.toasts.error('Custom yt-dlp options must be valid JSON');
+      this.toasts.error('Les opcions personalitzades de yt-dlp han de ser JSON vàlid');
       return false;
     }
     return true;
@@ -405,7 +405,7 @@ export class App implements AfterViewInit, OnInit, OnDestroy {
     }
     const payload = this.buildAddPayload();
     if (!payload.url?.trim()) {
-      this.toasts.error('Please enter a URL');
+      this.toasts.error('Introdueix una URL');
       return;
     }
     const tr = (this.titleRegex || '').trim();
@@ -413,12 +413,12 @@ export class App implements AfterViewInit, OnInit, OnDestroy {
       try {
         void RegExp(tr);
       } catch {
-        this.toasts.error('Invalid subscription title filter (regex)');
+        this.toasts.error('Filtre de títols de subscripció no vàlid (expressió regular)');
         return;
       }
     }
     if (payload.splitByChapters && !payload.chapterTemplate.includes('%(section_number)')) {
-      this.toasts.error('Chapter template must include %(section_number)');
+      this.toasts.error('La plantilla de capítols ha d’incloure %(section_number)');
       return;
     }
     if (!this.validateYtdlOptionsOverrides(payload.ytdlOptionsOverrides)) {
@@ -443,7 +443,7 @@ export class App implements AfterViewInit, OnInit, OnDestroy {
         next: (res) => {
           const r = res as { status?: string; msg?: string };
           if (r.status === 'error') {
-            this.toasts.error(r.msg || 'Subscribe failed');
+            this.toasts.error(r.msg || 'No s’ha pogut crear la subscripció');
           } else {
             this.addUrl = '';
             this.titleRegex = '';
@@ -753,7 +753,7 @@ export class App implements AfterViewInit, OnInit, OnDestroy {
     this.addRequestSub?.unsubscribe();
     this.addRequestSub = this.downloads.add(payload).subscribe((status: Status) => {
       if (status.status === 'error' && !this.cancelRequested) {
-        this.toasts.error(`Error adding URL: ${status.msg}`);
+        this.toasts.error(`Error en afegir l’URL: ${status.msg}`);
       } else if (status.status !== 'error') {
         // e.g. "Already in queue: ..." when the backend skipped a duplicate.
         if (status.msg) {
@@ -770,7 +770,7 @@ export class App implements AfterViewInit, OnInit, OnDestroy {
   private validateAddSettings(payload: AddDownloadPayload): boolean {
     // Validate chapter template if chapter splitting is enabled
     if (payload.splitByChapters && !payload.chapterTemplate.includes('%(section_number)')) {
-      this.toasts.error('Chapter template must include %(section_number)');
+      this.toasts.error('La plantilla de capítols ha d’incloure %(section_number)');
       return false;
     }
     return this.validateYtdlOptionsOverrides(payload.ytdlOptionsOverrides);
@@ -814,7 +814,7 @@ export class App implements AfterViewInit, OnInit, OnDestroy {
           tap((status: Status) => {
             if (status.status === 'error') {
               failed++;
-              firstError ||= status.msg || 'Unknown error';
+              firstError ||= status.msg || 'Error desconegut';
             } else {
               queued++;
             }
@@ -825,9 +825,9 @@ export class App implements AfterViewInit, OnInit, OnDestroy {
       takeUntilDestroyed(this.destroyRef),
       finalize(() => {
         if (failed > 0) {
-          this.toasts.error(`Queued ${queued} of ${urls.length}; ${failed} failed: ${firstError}`);
+          this.toasts.error(`En cua: ${queued} de ${urls.length}; ${failed} errors: ${firstError}`);
         } else if (queued > 0) {
-          this.toasts.info(`Queued ${queued} ${queued === 1 ? 'item' : 'items'}`);
+          this.toasts.info(`En cua: ${queued} ${queued === 1 ? 'element' : 'elements'}`);
         }
         this.cdr.markForCheck();
       }),
@@ -916,7 +916,7 @@ export class App implements AfterViewInit, OnInit, OnDestroy {
           this.hasCookies = true;
         } else {
           this.refreshCookieStatus();
-          this.toasts.error(`Error uploading cookies: ${this.formatErrorMessage(response?.msg)}`);
+          this.toasts.error(`Error en carregar les galetes: ${this.formatErrorMessage(response?.msg)}`);
         }
         this.cookieUploadInProgress = false;
         input.value = '';
@@ -926,7 +926,7 @@ export class App implements AfterViewInit, OnInit, OnDestroy {
         this.refreshCookieStatus();
         this.cookieUploadInProgress = false;
         input.value = '';
-        this.toasts.error('Error uploading cookies.');
+        this.toasts.error('Error en carregar les galetes.');
         this.cdr.markForCheck();
       }
     });
@@ -947,10 +947,10 @@ export class App implements AfterViewInit, OnInit, OnDestroy {
       try {
         return JSON.stringify(error);
       } catch {
-        return 'Unknown error';
+        return 'Error desconegut';
       }
     }
-    return 'Unknown error';
+    return 'Error desconegut';
   }
 
   deleteCookies() {
@@ -961,11 +961,11 @@ export class App implements AfterViewInit, OnInit, OnDestroy {
           return;
         }
         this.refreshCookieStatus();
-        this.toasts.error(`Error deleting cookies: ${this.formatErrorMessage(response?.msg)}`);
+        this.toasts.error(`Error en eliminar les galetes: ${this.formatErrorMessage(response?.msg)}`);
       },
       error: () => {
         this.refreshCookieStatus();
-        this.toasts.error('Error deleting cookies.');
+        this.toasts.error('Error en eliminar les galetes.');
       }
     });
   }

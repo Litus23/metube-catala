@@ -34,7 +34,7 @@ export class BatchUrlsService {
   export(filter: BatchUrlFilter): void {
     const urls = this.collect(filter);
     if (!urls.length) {
-      this.toasts.info('No URLs found for the selected filter.');
+      this.toasts.info('No s’han trobat URL amb el filtre seleccionat.');
       return;
     }
     const blob = new Blob([urls.join('\n')], { type: 'text/plain' });
@@ -51,12 +51,12 @@ export class BatchUrlsService {
   copy(filter: BatchUrlFilter): void {
     const urls = this.collect(filter);
     if (!urls.length) {
-      this.toasts.info('No URLs found for the selected filter.');
+      this.toasts.info('No s’han trobat URL amb el filtre seleccionat.');
       return;
     }
     navigator.clipboard
       .writeText(urls.join('\n'))
-      .then(() => this.toasts.success('URLs copied to clipboard.'))
-      .catch(() => this.toasts.error('Failed to copy URLs.'));
+      .then(() => this.toasts.success('URL copiades al porta-retalls.'))
+      .catch(() => this.toasts.error('No s’han pogut copiar les URL.'));
   }
 }

@@ -1,32 +1,32 @@
 <nav class="navbar navbar-expand-md navbar-dark">
   <div class="container-fluid">
     <a class="navbar-brand d-flex align-items-center" href="#">
-      <img src="assets/icons/android-chrome-192x192.png" alt="MeTube Logo" height="32" class="me-2">
+      <img src="assets/icons/android-chrome-192x192.png" alt="Logotip de MeTube" height="32" class="me-2">
       MeTube
     </a>
     <div class="download-metrics">
       @if (activeDownloads > 0) {
         <div class="metric">
           <fa-icon [icon]="faDownload" class="text-primary" />
-          <span>{{activeDownloads}} downloading</span>
+          <span>{{activeDownloads}} descarregant</span>
         </div>
       }
       @if (queuedDownloads > 0) {
         <div class="metric">
           <fa-icon [icon]="faClock" class="text-warning" />
-          <span>{{queuedDownloads}} queued</span>
+          <span>{{queuedDownloads}} en cua</span>
         </div>
       }
       @if (completedDownloads > 0) {
         <div class="metric">
           <fa-icon [icon]="faCheck" class="text-success" />
-          <span>{{completedDownloads}} completed</span>
+          <span>{{completedDownloads}} completades</span>
         </div>
       }
       @if (failedDownloads > 0) {
         <div class="metric">
           <fa-icon [icon]="faTimesCircle" class="text-danger" />
-          <span>{{failedDownloads}} failed</span>
+          <span>{{failedDownloads}} fallides</span>
         </div>
       }
       @if ((totalSpeed | speed) !== '') {
@@ -93,32 +93,32 @@
             @if (addInProgress && cancelRequested) {
               <button class="btn btn-warning btn-lg px-3" type="button" disabled>
                 <span class="spinner-border spinner-border-sm me-1" role="status"></span>
-                Canceling...
+                Cancel·lant...
               </button>
             } @else if (addInProgress) {
               <button class="btn btn-secondary btn-lg px-3 add-progress-btn" type="button" disabled>
                 <span class="spinner-border spinner-border-sm me-2" role="status"></span>
-                Adding...
+                Afegint...
               </button>
               <button class="btn btn-outline-danger btn-lg px-3 add-cancel-btn"
                 type="button"
                 (click)="cancelAdding()"
-                aria-label="Cancel adding URL"
-                title="Cancel adding URL">
-                <fa-icon [icon]="faTimesCircle" class="me-1" /> Cancel
+                aria-label="Cancel·la l’addició d’URL"
+                title="Cancel·la l’addició d’URL">
+                <fa-icon [icon]="faTimesCircle" class="me-1" /> Cancel·la
               </button>
             } @else if (subscribeInProgress) {
               <div class="btn-group download-split">
                 <button class="btn btn-primary btn-lg px-4" type="button" disabled>
-                  Download
+                  Descarrega
                 </button>
                 <button class="btn btn-primary btn-lg dropdown-toggle dropdown-toggle-split" type="button" disabled>
-                  <span class="visually-hidden">More download actions</span>
+                  <span class="visually-hidden">Més opcions de descàrrega</span>
                 </button>
               </div>
               <button class="btn btn-outline-secondary btn-lg px-3" type="button" disabled>
                 <span class="spinner-border spinner-border-sm me-2" role="status"></span>
-                Subscribing...
+                Subscrivint...
               </button>
             } @else {
               <!-- Download stays first in the DOM so Enter in the URL box submits it. -->
@@ -126,25 +126,25 @@
                 <button class="btn btn-primary btn-lg px-4" type="submit"
                   (click)="addDownload()"
                   [disabled]="downloads.loading">
-                  Download
+                  Descarrega
                 </button>
                 <button class="btn btn-primary btn-lg dropdown-toggle dropdown-toggle-split" type="button"
                   ngbDropdownToggle
                   [disabled]="downloads.loading">
-                  <span class="visually-hidden">More download actions</span>
+                  <span class="visually-hidden">Més opcions de descàrrega</span>
                 </button>
                 <div ngbDropdownMenu>
                   <button type="button" ngbDropdownItem
                     (click)="browsePlaylist()"
                     [disabled]="!addUrl || !addUrl.trim()">
-                    Browse&hellip;
+                    Explora&hellip;
                   </button>
                 </div>
               </div>
               <button class="btn btn-outline-secondary btn-lg px-3" type="button"
                 (click)="addSubscription()"
                 [disabled]="downloads.loading">
-                Subscribe
+                Subscriu
               </button>
             }
           </ng-template>
@@ -157,11 +157,11 @@
               autocomplete="off"
               spellcheck="false"
               class="form-control form-control-lg"
-              placeholder="Enter video, channel, or playlist URL"
+              placeholder="Enganxa l’URL del vídeo"
               [(ngModel)]="addUrl"
               [ngModelOptions]="{standalone: true}"
               [disabled]="addInProgress || subscribeInProgress">
-            <div class="btn-group w-100" role="group" aria-label="Download or subscribe">
+            <div class="btn-group w-100" role="group" aria-label="Descarrega o subscriu-t’hi">
               <ng-container [ngTemplateOutlet]="urlBarActions" />
             </div>
           </div>
@@ -172,7 +172,7 @@
               autocomplete="off"
               spellcheck="false"
               class="form-control form-control-lg"
-              placeholder="Enter video, channel, or playlist URL"
+              placeholder="Enganxa l’URL del vídeo"
               [(ngModel)]="addUrl"
               [ngModelOptions]="{standalone: true}"
               [disabled]="addInProgress || subscribeInProgress">
@@ -188,7 +188,7 @@
       <div class="row mb-3 g-3">
           <div [class]="optionColumnClass()">
             <div class="input-group">
-              <span class="input-group-text">Type</span>
+              <span class="input-group-text">Tipus</span>
               <select class="form-select"
                 name="downloadType"
                 [(ngModel)]="downloadType"
@@ -203,7 +203,7 @@
           @if (codecOptions.length) {
           <div [class]="optionColumnClass()">
             <div class="input-group">
-              <span class="input-group-text">Codec</span>
+              <span class="input-group-text">Còdec</span>
               <select class="form-select"
                 name="codec"
                 [(ngModel)]="codec"
@@ -219,7 +219,7 @@
           <div [class]="optionColumnClass()">
             <div class="input-group">
               @if (hasSubtitleSettings()) {
-                <span class="input-group-text help-title" ngbPopover="Subtitle output format for captions mode." triggers="click" autoClose="outside" container="body">Format</span>
+                <span class="input-group-text help-title" ngbPopover="Format de sortida dels subtítols." triggers="click" autoClose="outside" container="body">Format</span>
               } @else {
                 <span class="input-group-text">Format</span>
               }
@@ -237,7 +237,7 @@
           @if (qualities.length) {
           <div [class]="optionColumnClass()">
             <div class="input-group">
-              <span class="input-group-text">Quality</span>
+              <span class="input-group-text">Qualitat</span>
               <select class="form-select"
                 name="quality"
                 [(ngModel)]="quality"
@@ -253,7 +253,7 @@
           @if (currentType()?.audio_tags) {
           <div [class]="optionColumnClass()">
             <div class="input-group">
-              <span class="input-group-text help-title" ngbPopover="Tags and cover art written into the file. Format Auto with Tags None saves the audio exactly as the site serves it." triggers="click" autoClose="outside" container="body">Tags</span>
+              <span class="input-group-text help-title" ngbPopover="Etiquetes i portada desades al fitxer. El format automàtic sense etiquetes conserva l’àudio tal com el proporciona el lloc web." triggers="click" autoClose="outside" container="body">Etiquetes</span>
               <select class="form-select"
                 name="audioTags"
                 [ngModel]="displayedAudioTags()"
@@ -269,7 +269,7 @@
           @if (currentType()?.subtitle_language) {
           <div [class]="optionColumnClass()">
             <div class="input-group">
-              <span class="input-group-text help-title" ngbPopover="Subtitle language (you can type any language code)." triggers="click" autoClose="outside" container="body">Language</span>
+              <span class="input-group-text help-title" ngbPopover="Idioma dels subtítols (pots escriure qualsevol codi d’idioma)." triggers="click" autoClose="outside" container="body">Idioma</span>
               <input class="form-control"
                 type="text"
                 list="subtitleLanguageOptions"
@@ -277,7 +277,7 @@
                 [(ngModel)]="subtitleLanguage"
                 (change)="subtitleLanguageChanged()"
                 [disabled]="addInProgress || subscribeInProgress || downloads.loading"
-                placeholder="e.g. en, es, zh-Hans">
+                placeholder="p. ex. ca, en, es">
               <datalist id="subtitleLanguageOptions">
                 @for (lang of subtitleLanguages; track lang.id) {
                   <option [value]="lang.id">{{ lang.text }}</option>
@@ -289,7 +289,7 @@
           @if (currentType()?.subtitle_mode) {
           <div [class]="optionColumnClass()">
             <div class="input-group">
-              <span class="input-group-text help-title" ngbPopover="Choose manual, auto, or fallback preference for captions mode." triggers="click" autoClose="outside" container="body">Subtitle Source</span>
+              <span class="input-group-text help-title" ngbPopover="Tria subtítols manuals, automàtics o una opció alternativa." triggers="click" autoClose="outside" container="body">Origen dels subtítols</span>
               <select class="form-select"
                 name="subtitleMode"
                 [(ngModel)]="subtitleMode"
@@ -312,7 +312,7 @@
             (click)="toggleAdvanced()"
             [attr.aria-expanded]="isAdvancedOpen"
             aria-controls="advancedOptions">
-            Advanced Options
+            Opcions avançades
             <fa-icon
               [icon]="isAdvancedOpen ? faChevronDown : faChevronRight"
               class="ms-1" />
@@ -326,14 +326,14 @@
           <div class="collapse show" id="advancedOptions" [ngbCollapse]="!isAdvancedOpen">
             <div class="pt-1 pb-2">
               <!-- Output -->
-              <div class="settings-section-label">Output</div>
+              <div class="settings-section-label">Fitxers de sortida</div>
               <div class="row g-3">
                 <div class="col-md-6">
                   <div class="input-group">
-                    <span class="input-group-text help-title" ngbPopover="Type to filter existing folders, or enter a new folder name." triggers="click" autoClose="outside" container="body">Download Folder</span>
+                    <span class="input-group-text help-title" ngbPopover="Escriu per filtrar les carpetes existents o indica un nom nou." triggers="click" autoClose="outside" container="body">Carpeta de descàrregues</span>
                     <input type="text"
                       class="form-control"
-                      placeholder="Default"
+                      placeholder="Per defecte"
                       name="folder"
                       [(ngModel)]="folder"
                       [ngbTypeahead]="searchFolder"
@@ -346,10 +346,10 @@
                 </div>
                 <div class="col-md-6">
                   <div class="input-group">
-                    <span class="input-group-text help-title" ngbPopover="Add a prefix to downloaded filenames. A dot separates it from the name, unless it already ends in a space, -, _ or dot." triggers="click" autoClose="outside" container="body">Custom Name Prefix</span>
+                    <span class="input-group-text help-title" ngbPopover="Afegeix un prefix als noms dels fitxers. Un punt el separa del nom si no acaba amb un espai, guionet, guió baix o punt." triggers="click" autoClose="outside" container="body">Prefix del nom</span>
                     <input type="text"
                       class="form-control"
-                      placeholder="Default"
+                      placeholder="Per defecte"
                       name="customNamePrefix"
                       [(ngModel)]="customNamePrefix"
                       [disabled]="addInProgress || subscribeInProgress || downloads.loading">
@@ -363,8 +363,8 @@
                           name="sponsorblock" [(ngModel)]="sponsorblock" (change)="sponsorblockChanged()"
                           [disabled]="addInProgress || subscribeInProgress || downloads.loading">
                         <label class="form-check-label" for="checkbox-sponsorblock"
-                          ngbPopover="Cut out sponsor segments using SponsorBlock's crowd-sourced markers (YouTube only)."
-                          triggers="hover" container="body">Remove sponsor segments</label>
+                          ngbPopover="Elimina segments de patrocini amb les marques de la comunitat de SponsorBlock (només YouTube)."
+                          triggers="hover" container="body">Elimina els segments publicitaris</label>
                       </div>
                     </div>
                     <div class="col-auto">
@@ -372,13 +372,13 @@
                         <input class="form-check-input" type="checkbox" role="switch" id="checkbox-split-chapters"
                           name="splitByChapters" [(ngModel)]="splitByChapters" (change)="splitByChaptersChanged()"
                           [disabled]="addInProgress || subscribeInProgress || downloads.loading">
-                        <label class="form-check-label" for="checkbox-split-chapters">Split by chapters</label>
+                        <label class="form-check-label" for="checkbox-split-chapters">Divideix per capítols</label>
                       </div>
                     </div>
                     @if (splitByChapters) {
                     <div class="col">
                       <div class="input-group">
-                        <span class="input-group-text help-title" ngbPopover="Output template for chapter files." triggers="click" autoClose="outside" container="body">Template</span>
+                        <span class="input-group-text help-title" ngbPopover="Plantilla de sortida per als fitxers de capítols." triggers="click" autoClose="outside" container="body">Plantilla</span>
                         <input type="text" class="form-control" name="chapterTemplate" [(ngModel)]="chapterTemplate"
                           (change)="chapterTemplateChanged()" [disabled]="addInProgress || subscribeInProgress || downloads.loading">
                       </div>
@@ -389,25 +389,25 @@
                 @if (downloadType === 'video' || downloadType === 'audio') {
                 <div class="col-md-6">
                   <div class="input-group">
-                    <span class="input-group-text help-title" ngbPopover="Optional start time (seconds, M:SS, or H:MM:SS). Blank = from start or YouTube &t= in URL." triggers="click" autoClose="outside" container="body">Clip start</span>
+                    <span class="input-group-text help-title" ngbPopover="Hora inicial opcional (segons, M:SS o H:MM:SS). En blanc: des de l’inici o el paràmetre &t= de YouTube." triggers="click" autoClose="outside" container="body">Inici del fragment</span>
                     <input type="text"
                       class="form-control"
                       name="clipStart"
                       [(ngModel)]="clipStart"
                       (change)="clipStartChanged()"
-                      placeholder="e.g. 2:26"
+                      placeholder="p. ex. 2:26"
                       [disabled]="addInProgress || subscribeInProgress || downloads.loading">
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="input-group">
-                    <span class="input-group-text help-title" ngbPopover="Optional end time. Blank = until end of media." triggers="click" autoClose="outside" container="body">Clip end</span>
+                    <span class="input-group-text help-title" ngbPopover="Hora final opcional. En blanc: fins al final del vídeo." triggers="click" autoClose="outside" container="body">Final del fragment</span>
                     <input type="text"
                       class="form-control"
                       name="clipEnd"
                       [(ngModel)]="clipEnd"
                       (change)="clipEndChanged()"
-                      placeholder="e.g. 3:24"
+                      placeholder="p. ex. 3:24"
                       [disabled]="addInProgress || subscribeInProgress || downloads.loading">
                   </div>
                 </div>
@@ -415,28 +415,28 @@
               </div>
 
               <!-- Behavior -->
-              <div class="settings-section-label">Behavior</div>
+              <div class="settings-section-label">Comportament</div>
               <div class="row g-3">
                 <div class="col-md-6">
                   <div class="input-group">
-                    <span class="input-group-text help-title" ngbPopover="Automatically start downloads when added." triggers="click" autoClose="outside" container="body">Auto Start</span>
+                    <span class="input-group-text help-title" ngbPopover="Inicia automàticament les descàrregues quan les afegeixis." triggers="click" autoClose="outside" container="body">Inici automàtic</span>
                     <select class="form-select"
                       name="autoStart"
                       [(ngModel)]="autoStart"
                       (change)="autoStartChanged()"
                       [disabled]="addInProgress || subscribeInProgress || downloads.loading">
-                      <option [ngValue]="true">Yes</option>
+                      <option [ngValue]="true">Sí</option>
                       <option [ngValue]="false">No</option>
                     </select>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="input-group">
-                    <span class="input-group-text help-title" ngbPopover="Maximum number of items to download from a playlist or channel (0 = no limit)." triggers="click" autoClose="outside" container="body">Items Limit</span>
+                    <span class="input-group-text help-title" ngbPopover="Nombre màxim d’elements a descarregar d’una llista o canal (0 = sense límit)." triggers="click" autoClose="outside" container="body">Límit d’elements</span>
                     <input type="number"
                       min="0"
                       class="form-control"
-                      placeholder="Default"
+                      placeholder="Per defecte"
                       name="playlistItemLimit"
                       (keydown)="digitsOnly($event)"
                       [(ngModel)]="playlistItemLimit"
@@ -445,7 +445,7 @@
                 </div>
                 <div class="col-md-6">
                   <div class="input-group">
-                    <span class="input-group-text help-title" ngbPopover="How often to poll subscriptions for new videos." triggers="click" autoClose="outside" container="body">Subscription Check (min)</span>
+                    <span class="input-group-text help-title" ngbPopover="Cada quant cal comprovar si hi ha vídeos nous a les subscripcions." triggers="click" autoClose="outside" container="body">Interval de revisió (min)</span>
                     <input type="number"
                       min="1"
                       class="form-control"
@@ -458,13 +458,13 @@
                 </div>
                 <div class="col-md-6">
                   <div class="input-group">
-                    <span class="input-group-text help-title" ngbPopover="In subscriptions, only titles matching this Python-style regex are queued. Empty = all. Case-sensitive; use (?i) in the pattern for case-insensitive." triggers="click" autoClose="outside" container="body">Subscription Title Filter</span>
+                    <span class="input-group-text help-title" ngbPopover="A les subscripcions, només es posen en cua títols que coincideixen amb aquesta expressió regular de Python. En blanc: tots. Distingeix majúscules i minúscules; usa (?i) per ignorar-les." triggers="click" autoClose="outside" container="body">Filtre de títols</span>
                     <input type="text"
                       class="form-control"
                       name="titleRegex"
                       [(ngModel)]="titleRegex"
                       [disabled]="addInProgress || subscribeInProgress || downloads.loading"
-                      placeholder="Optional regex">
+                      placeholder="Expressió regular opcional">
                   </div>
                 </div>
                 <div class="col-12">
@@ -474,11 +474,11 @@
                       [disabled]="addInProgress || subscribeInProgress || downloads.loading" />
                     <label class="form-check-label" for="checkbox-skip-subscriber-only">
                       <span class="help-title" tabindex="0" role="button"
-                        ngbPopover="When enabled, subscription checks skip videos marked members-only by yt-dlp (channel Join). Ignored for one-off downloads."
+                        ngbPopover="Si està activat, les subscripcions ometen vídeos marcats com a exclusius per a membres. No afecta les descàrregues individuals."
                         triggers="click" autoClose="outside" container="body"
                         (click)="$event.preventDefault(); $event.stopPropagation()"
                         (keydown.enter)="$event.preventDefault(); $event.stopPropagation()"
-                        (keydown.space)="$event.preventDefault(); $event.stopPropagation()">Skip members-only subscription videos</span>
+                        (keydown.space)="$event.preventDefault(); $event.stopPropagation()">Omet els vídeos exclusius per a membres</span>
                     </label>
                   </div>
                 </div>
@@ -489,14 +489,17 @@
               <div class="row g-3">
                 <div class="col-md-6">
                   <div class="input-group">
-                    <span class="input-group-text help-title" ngbPopover="Choose one or more yt-dlp option presets configured on the server (applied in order)." triggers="click" autoClose="outside" container="body">Option Presets</span>
+                    <span class="input-group-text help-title" ngbPopover="Tria una o més opcions predefinides de yt-dlp del servidor (s’apliquen per ordre)." triggers="click" autoClose="outside" container="body">Opcions predefinides</span>
                     <ng-select
                       class="flex-grow-1"
+                      notFoundText="No s’ha trobat cap opció"
+                      loadingText="Carregant..."
+                      clearAllText="Neteja-ho tot"
                       name="ytdlOptionsPresets"
                       [items]="ytdlOptionPresetNames"
                       [multiple]="true"
                       [closeOnSelect]="false"
-                      placeholder="Default"
+                      placeholder="Per defecte"
                       [(ngModel)]="ytdlOptionsPresets"
                       (ngModelChange)="ytdlOptionsPresetsChanged()"
                       [disabled]="addInProgress || subscribeInProgress || downloads.loading" />
@@ -504,12 +507,12 @@
                 </div>
                 <div class="col-md-6">
                   <div class="input-group">
-                    <span class="input-group-text help-title" ngbPopover="For password-protected videos (e.g. Vimeo). Not saved; cleared after adding. Ignored for subscriptions." triggers="click" autoClose="outside" container="body">Video Password</span>
+                    <span class="input-group-text help-title" ngbPopover="Per a vídeos protegits amb contrasenya (p. ex. Vimeo). No es desa i s’esborra en afegir el vídeo. No afecta les subscripcions." triggers="click" autoClose="outside" container="body">Contrasenya del vídeo</span>
                     <input type="password"
                       class="form-control"
                       name="videoPassword"
                       autocomplete="new-password"
-                      placeholder="Optional"
+                      placeholder="Opcional"
                       [(ngModel)]="videoPassword"
                       [disabled]="addInProgress || subscribeInProgress || downloads.loading">
                   </div>
@@ -517,10 +520,10 @@
                 @if (allowYtdlOptionsOverrides()) {
                 <div class="col-12">
                   <div class="input-group">
-                    <span class="input-group-text help-title" ngbPopover="Optional per-download yt-dlp overrides as a JSON object." triggers="click" autoClose="outside" container="body">Custom yt-dlp Options</span>
+                    <span class="input-group-text help-title" ngbPopover="Opcions addicionals de yt-dlp per a cada descàrrega en format JSON." triggers="click" autoClose="outside" container="body">Opcions personalitzades de yt-dlp</span>
                     <input type="text"
                       class="form-control"
-                      placeholder='e.g. {"writesubtitles": true}'
+                      placeholder='p. ex. {"writesubtitles": true}'
                       name="ytdlOptionsOverrides"
                       [(ngModel)]="ytdlOptionsOverrides"
                       (change)="ytdlOptionsOverridesChanged()"
@@ -531,10 +534,10 @@
               </div>
 
               <!-- Tools -->
-              <div class="settings-section-label">Tools</div>
+              <div class="settings-section-label">Eines</div>
               <div class="row g-3">
                 <div class="col-md-4">
-                  <div class="action-group-label help-title" ngbPopover="Upload a cookies.txt file from your browser to authenticate restricted or private downloads." triggers="click" autoClose="outside" container="body">Cookies</div>
+                  <div class="action-group-label help-title" ngbPopover="Carrega un fitxer cookies.txt del navegador per autenticar descàrregues privades o restringides." triggers="click" autoClose="outside" container="body">Galetes</div>
                   <input type="file" id="cookie-upload" class="d-none" accept=".txt"
                     (change)="onCookieFileSelect($event)"
                     [disabled]="cookieUploadInProgress || addInProgress">
@@ -548,13 +551,13 @@
                       } @else {
                         <fa-icon [icon]="faUpload" class="me-2" />
                       }
-                      {{ hasCookies ? 'Replace Cookies' : 'Upload Cookies' }}
+                      {{ hasCookies ? 'Substitueix les galetes' : 'Carrega les galetes' }}
                     </label>
                     @if (hasCookies) {
                       <button type="button" class="btn btn-outline-danger"
                         (click)="deleteCookies()"
                         [disabled]="cookieUploadInProgress || addInProgress"
-                        ngbTooltip="Remove uploaded cookies">
+                        ngbTooltip="Elimina les galetes carregades">
                         <fa-icon [icon]="faTrashAlt" />
                       </button>
                     }
@@ -562,21 +565,21 @@
                   <div class="cookie-status" [class.active]="hasCookies">
                     @if (hasCookies) {
                       <fa-icon [icon]="faCheckCircle" class="me-1" />
-                      Cookies active
+                      Galetes actives
                     } @else {
-                      No cookies configured
+                      No hi ha galetes configurades
                     }
                   </div>
                 </div>
                 <div class="col-md-8">
-                  <div class="action-group-label">Bulk Actions</div>
+                  <div class="action-group-label">Accions amb URL</div>
                   <div class="row g-2">
                     <div class="col-4">
                       <button type="button"
                         class="btn btn-secondary w-100"
                         (click)="openBatchImportModal()">
                         <fa-icon [icon]="faFileImport" class="me-2" />
-                        Import URLs
+                        Importa
                       </button>
                     </div>
                     <div class="col-4">
@@ -584,7 +587,7 @@
                         class="btn btn-secondary w-100"
                         (click)="exportBatchUrls('all')">
                         <fa-icon [icon]="faFileExport" class="me-2" />
-                        Export URLs
+                        Exporta
                       </button>
                     </div>
                     <div class="col-4">
@@ -592,7 +595,7 @@
                         class="btn btn-secondary w-100"
                         (click)="copyBatchUrls('all')">
                         <fa-icon [icon]="faCopy" class="me-2" />
-                        Copy URLs
+                        Copia
                       </button>
                     </div>
                   </div>
@@ -607,7 +610,7 @@
 
   @if (downloads.loading) {
     <div class="alert alert-info" role="alert">
-      Connecting to server...
+      Connectant amb el servidor...
     </div>
   }
   <app-downloading-section />
@@ -639,6 +642,7 @@
           <fa-icon [icon]="faGithub" />
           <span>GitHub</span>
         </a>
+        <a href="https://github.com/Litus23/metube-catala" class="github-link" target="_blank" rel="noopener noreferrer">Codi font de la versió catalana</a>
       </div>
     }
   </div>

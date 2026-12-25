@@ -154,7 +154,7 @@ export class CompletedSectionComponent {
     return this.downloads.retry(key).pipe(
       tap((status: Status) => {
         if (status.status === 'error') {
-          this.toasts.error(`Error retrying ${download.title}: ${status.msg}`);
+          this.toasts.error(`Error en tornar a provar ${download.title}: ${status.msg}`);
           this.cdr.markForCheck();
           return;
         }
@@ -186,12 +186,12 @@ export class CompletedSectionComponent {
       return false;
     }
     const message = ids.length === 1
-      ? `Remove "${this.downloads.done.get(ids[0])?.title ?? ids[0]}" from the list? You can also delete its file from disk.`
-      : `Remove ${ids.length} items from the list? You can also delete their files from disk.`;
+      ? `Treure «${this.downloads.done.get(ids[0])?.title ?? ids[0]}» de la llista? També pots eliminar-ne el fitxer del disc.`
+      : `Treure ${ids.length} elements de la llista? També pots eliminar-ne els fitxers del disc.`;
     return await this.toasts.choose<boolean | null>(message, [
-      { label: 'Cancel', value: null },
-      { label: 'Remove from list', value: false },
-      { label: 'Delete files', value: true, primary: true },
+      { label: 'Cancel·la', value: null },
+      { label: 'Treu de la llista', value: false },
+      { label: 'Elimina els fitxers', value: true, primary: true },
     ]);
   }
 
@@ -208,19 +208,19 @@ export class CompletedSectionComponent {
   }
 
   async delDownload(id: string) {
-    await this.removeDownloads([id], 'Delete failed');
+    await this.removeDownloads([id], 'No s’ha pogut eliminar');
   }
 
   async delSelectedDownloads() {
     const ids: string[] = [];
     this.downloads.done.forEach((dl: Download, key: string) => { if (dl.checked) ids.push(key); });
-    await this.removeDownloads(ids, 'Delete failed');
+    await this.removeDownloads(ids, 'No s’ha pogut eliminar');
   }
 
   async clearCompletedDownloads() {
     const ids: string[] = [];
     this.downloads.done.forEach((dl, key) => { if (dl.status === 'finished') ids.push(key); });
-    await this.removeDownloads(ids, 'Clear completed failed');
+    await this.removeDownloads(ids, 'No s’han pogut treure les descàrregues completades');
   }
 
   // A failed row holds the only copy of its URL, and Clear failed sits next to
@@ -233,18 +233,18 @@ export class CompletedSectionComponent {
       return;
     }
     if (!this.asksBeforeDeletingFiles(ids)) {
-      const count = ids.length === 1 ? 'the failed download' : `${ids.length} failed downloads`;
+      const count = ids.length === 1 ? 'la descàrrega fallida' : `${ids.length} descàrregues fallides`;
       const confirmed = await this.toasts.confirm(
-        `Clear ${count}? ${ids.length === 1 ? 'Its URL is' : 'Their URLs are'} not kept anywhere else, ` +
-        'so retrying later means finding them again.',
-        'Clear',
-        'Cancel',
+        `Treure ${count}? ${ids.length === 1 ? 'La seva URL no es conserva' : 'Les seves URL no es conserven'} enlloc més; ` +
+        'per tant, si ho vols tornar a provar, les hauràs de cercar de nou.',
+        'Treu',
+        'Cancel·la',
       );
       if (!confirmed) {
         return;
       }
     }
-    await this.removeDownloads(ids, 'Clear failed downloads failed');
+    await this.removeDownloads(ids, 'No s’han pogut treure les descàrregues fallides');
   }
 
   // Each retry is a full yt-dlp extraction on the server, so a long failed
@@ -344,11 +344,11 @@ export class CompletedSectionComponent {
     if (download.size && download.size > CompletedSectionComponent.SHARE_SIZE_WARN_BYTES) {
       const sizeMb = Math.round(download.size / 1024 / 1024);
       const proceed = await this.toasts.confirm(
-        `This file is ${sizeMb} MB. iOS' share sheet often refuses files ` +
-        `larger than ~100 MB and the share will silently fail. ` +
-        `Try anyway? (Use the download button instead if it fails.)`,
-        'Try anyway',
-        'Cancel',
+        `Aquest fitxer ocupa ${sizeMb} MB. El menú de compartir d’iOS sovint rebutja fitxers ` +
+        `de més de 100 MB i l’acció pot fallar sense avisar. ` +
+        `Vols provar-ho igualment? (Si falla, utilitza el botó de descàrrega.)`,
+        'Prova-ho igualment',
+        'Cancel·la',
       );
       if (!proceed) return;
     }
@@ -370,9 +370,9 @@ export class CompletedSectionComponent {
         // a button that quietly did nothing.
         console.warn('navigator.canShare rejected payload for', download.filename);
         this.toasts.error(
-          `Your device's share sheet doesn't accept this file ` +
-          `(most likely because it's too large). ` +
-          `Please use the download button instead.`
+          `El menú de compartir del dispositiu no accepta aquest fitxer ` +
+          `(probablement és massa gran). ` +
+          `Utilitza el botó de descàrrega.`
         );
         return;
       }
@@ -383,8 +383,8 @@ export class CompletedSectionComponent {
       if (e.name === 'AbortError') return;
       console.error('Share failed:', err);
       this.toasts.error(
-        `Share failed: ${e.message || 'unknown error'}. ` +
-        `Please use the download button instead.`
+        `No s’ha pogut compartir: ${e.message || 'error desconegut'}. ` +
+        `Utilitza el botó de descàrrega.`
       );
     }
   }
@@ -458,9 +458,9 @@ export class CompletedSectionComponent {
 
   copyErrorMessage(id: string, download: Download) {
     const parts: string[] = [];
-    if (download.title) parts.push(`Title: ${download.title}`);
+    if (download.title) parts.push(`Títol: ${download.title}`);
     if (download.url) parts.push(`URL: ${download.url}`);
-    if (download.msg) parts.push(`Message: ${download.msg}`);
+    if (download.msg) parts.push(`Missatge: ${download.msg}`);
     if (download.error) parts.push(`Error: ${download.error}`);
     const text = parts.join('\n');
     if (!text.trim()) return;
@@ -474,7 +474,7 @@ export class CompletedSectionComponent {
     };
     const fail = (err?: unknown) => {
       console.error('Clipboard write failed:', err);
-      this.toasts.error('Failed to copy to clipboard. Your browser may require HTTPS for clipboard access.');
+      this.toasts.error('No s’ha pogut copiar al porta-retalls. El navegador pot requerir HTTPS.');
     };
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(fail);

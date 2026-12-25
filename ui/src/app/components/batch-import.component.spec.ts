@@ -44,7 +44,7 @@ describe('BatchImportComponent', () => {
     importer.start();
 
     expect(requests.map((r) => r.url)).toEqual(['a', 'b', 'c', 'd']);
-    expect(importer.status).toBe('Importing 0 of 6 URLs...');
+    expect(importer.status).toBe('Important 0 de 6 URL...');
 
     answer(0, { status: 'ok' });
     answer(1, { status: 'error', msg: 'nope' });
@@ -54,7 +54,7 @@ describe('BatchImportComponent', () => {
     }
 
     expect(importer.inProgress).toBe(false);
-    expect(importer.status).toBe('Finished importing 6 URLs. 1 failed.');
+    expect(importer.status).toBe('Importació de 6 URL finalitzada. 1 error.');
   });
 
   it('stops sending when cancelled', () => {
@@ -66,7 +66,7 @@ describe('BatchImportComponent', () => {
 
     expect(importer.inProgress).toBe(false);
     expect(requests).toHaveLength(5);
-    expect(importer.status).toBe('Import cancelled after 1 of 6 URLs.');
+    expect(importer.status).toBe('Importació cancel·lada després de 1 de 6 URL.');
   });
 
   it('says so when there is nothing to import', () => {
@@ -74,6 +74,6 @@ describe('BatchImportComponent', () => {
     importer.start();
     expect(requests).toHaveLength(0);
     expect(importer.inProgress).toBe(false);
-    expect(importer.status).toBe('No valid URLs found.');
+    expect(importer.status).toBe('No s’ha trobat cap URL vàlida.');
   });
 });

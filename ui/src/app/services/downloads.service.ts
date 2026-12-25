@@ -1,3 +1,4 @@
+import { localizeCatalog } from '../catalog-ca';
 import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, of, Subject } from 'rxjs';
@@ -136,7 +137,7 @@ export class DownloadsService {
     this.socket.fromEvent('formats')
     .pipe(takeUntilDestroyed())
     .subscribe((strdata: string) => {
-      const data: FormatCatalog = JSON.parse(strdata);
+      const data: FormatCatalog = localizeCatalog(JSON.parse(strdata));
       this.formats = data;
       this.formatsChanged.next(data);
     });
@@ -168,7 +169,7 @@ export class DownloadsService {
       ? error.error.message
       : (typeof error.error === 'string'
           ? error.error
-          : (error.error?.msg || error.message || 'Request failed'));
+          : (error.error?.msg || error.message || 'Ha fallat la sol·licitud'));
     return of({ status: 'error', msg });
   }
 

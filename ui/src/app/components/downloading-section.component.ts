@@ -105,13 +105,13 @@ export class DownloadingSectionComponent implements OnDestroy {
   }
 
   downloadItemByKey(id: string) {
-    this.downloads.startById([id]).subscribe((res) => this.report(res, 'Start download failed'));
+    this.downloads.startById([id]).subscribe((res) => this.report(res, 'No s’ha pogut iniciar la descàrrega'));
   }
 
   startSelectedDownloads() {
     this.downloads
       .startByFilter('queue', (dl) => !!dl.checked)
-      .subscribe((res) => this.report(res, 'Start download failed'));
+      .subscribe((res) => this.report(res, 'No s’ha pogut iniciar la descàrrega'));
   }
 
   delDownload(id: string) {
@@ -128,7 +128,7 @@ export class DownloadingSectionComponent implements OnDestroy {
 
   // Removing a queued download cancels it; there is no file to ask about.
   private cancel(ids: string[]) {
-    this.downloads.delById('queue', ids).subscribe((res) => this.report(res, 'Delete failed'));
+    this.downloads.delById('queue', ids).subscribe((res) => this.report(res, 'No s’ha pogut eliminar'));
     this.cdr.markForCheck();
   }
 

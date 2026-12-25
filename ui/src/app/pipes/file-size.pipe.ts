@@ -5,9 +5,9 @@ import { Pipe, PipeTransform } from "@angular/core";
 })
 export class FileSizePipe implements PipeTransform {
   transform(value: number): string {
-      if (isNaN(value) || value === 0) return '0 Bytes';
+      if (isNaN(value) || value === 0) return '0 bytes';
 
-      const units = ['Bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
+      const units = ['bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
       const k = 1024; // Matches SpeedPipe's base so file sizes and transfer speeds agree.
       const unitIndex = Math.floor(Math.log(value) / Math.log(k));
 

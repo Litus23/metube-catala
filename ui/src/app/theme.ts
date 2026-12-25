@@ -5,17 +5,17 @@ import { Theme } from "./interfaces/theme";
 export const Themes: Theme[] = [
   {
     id: 'light',
-    displayName: 'Light',
+    displayName: 'Clar',
     icon: faSun,
   },
   {
     id: 'dark',
-    displayName: 'Dark',
+    displayName: 'Fosc',
     icon: faMoon,
   },
   {
     id: 'auto',
-    displayName: 'Auto',
+    displayName: 'Automàtic',
     icon: faCircleHalfStroke,
   },
 ];

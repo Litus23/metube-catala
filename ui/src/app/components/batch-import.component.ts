@@ -22,8 +22,8 @@ import {
   imports: [FormsModule],
   template: `
     <div class="modal-header">
-      <h5 class="modal-title">Batch Import URLs</h5>
-      <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close()"></button>
+      <h5 class="modal-title">Importació d’URL en bloc</h5>
+      <button type="button" class="btn-close" aria-label="Tanca" (click)="activeModal.close()"></button>
     </div>
     <div class="modal-body">
       <textarea
@@ -31,7 +31,7 @@ import {
         class="form-control"
         rows="6"
         style="resize: vertical"
-        placeholder="Paste one video URL per line"
+        placeholder="Enganxa una URL de vídeo per línia"
         [(ngModel)]="text"
         ngbAutofocus
       ></textarea>
@@ -58,11 +58,11 @@ import {
     </div>
     <div class="modal-footer">
       @if (inProgress) {
-        <button type="button" class="btn btn-danger me-auto" (click)="cancel()">Cancel Import</button>
+        <button type="button" class="btn btn-danger me-auto" (click)="cancel()">Cancel·la la importació</button>
       }
-      <button type="button" class="btn btn-secondary" (click)="activeModal.close()">Close</button>
+      <button type="button" class="btn btn-secondary" (click)="activeModal.close()">Tanca</button>
       <button type="button" class="btn btn-primary" [disabled]="inProgress" (click)="start()">
-        Import URLs
+        Importa URL
       </button>
     </div>
   `,
@@ -89,7 +89,7 @@ export class BatchImportComponent {
       .map((url) => url.trim())
       .filter((url) => url.length > 0);
     if (urls.length === 0) {
-      this.status = 'No valid URLs found.';
+      this.status = 'No s’ha trobat cap URL vàlida.';
       return;
     }
     this.inProgress = true;
@@ -139,15 +139,15 @@ export class BatchImportComponent {
     const parts: string[] = [];
     if (done) {
       if (this.count < this.total) {
-        parts.push(`Import cancelled after ${this.count} of ${this.total} URLs.`);
+        parts.push(`Importació cancel·lada després de ${this.count} de ${this.total} URL.`);
       } else {
-        parts.push(`Finished importing ${this.total} URLs.`);
+        parts.push(`Importació de ${this.total} URL finalitzada.`);
       }
     } else {
-      parts.push(`Importing ${this.count} of ${this.total} URLs...`);
+      parts.push(`Important ${this.count} de ${this.total} URL...`);
     }
     if (this.failures > 0) {
-      parts.push(`${this.failures} failed.`);
+      parts.push(`${this.failures} ${this.failures === 1 ? 'error' : 'errors'}.`);
     }
     this.status = parts.join(' ');
   }

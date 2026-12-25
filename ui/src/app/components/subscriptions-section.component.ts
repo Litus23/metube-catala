@@ -86,7 +86,7 @@ export class SubscriptionsSectionComponent {
     this.subscriptionsSvc.refreshList().pipe(takeUntilDestroyed(this.destroyRef)).subscribe((refreshRes) => {
       const error = actionError(refreshRes);
       if (error) {
-        this.toasts.error(error || 'Refresh subscriptions failed');
+        this.toasts.error(error || 'No s’han pogut actualitzar les subscripcions');
         return;
       }
       this.cdr.markForCheck();
@@ -142,14 +142,14 @@ export class SubscriptionsSectionComponent {
       try {
         void RegExp(raw);
       } catch {
-        this.toasts.error('Invalid subscription title filter (regex)');
+        this.toasts.error('Filtre de títols de subscripció no vàlid (expressió regular)');
         return;
       }
     }
     this.subscriptionsSvc.update(id, { title_regex: raw }).subscribe((res) => {
       const error = actionError(res);
       if (error) {
-        this.toasts.error(error || 'Update subscription failed');
+        this.toasts.error(error || 'No s’ha pogut actualitzar la subscripció');
         return;
       }
       this.cancelEditTitleRegex();
@@ -171,13 +171,13 @@ export class SubscriptionsSectionComponent {
   saveName(id: string) {
     const name = (this.nameEditDraft || '').trim();
     if (!name) {
-      this.toasts.error('Subscription name must not be empty');
+      this.toasts.error('El nom de la subscripció no pot estar buit');
       return;
     }
     this.subscriptionsSvc.update(id, { name }).subscribe((res) => {
       const error = actionError(res);
       if (error) {
-        this.toasts.error(error || 'Update subscription failed');
+        this.toasts.error(error || 'No s’ha pogut actualitzar la subscripció');
         return;
       }
       this.cancelEditName();
@@ -188,7 +188,7 @@ export class SubscriptionsSectionComponent {
     this.subscriptionsSvc.delete([id]).subscribe((res) => {
       const error = actionError(res);
       if (error) {
-        this.toasts.error(error || 'Delete subscription failed');
+        this.toasts.error(error || 'No s’ha pogut eliminar la subscripció');
         return;
       }
       this.selectedSubscriptionIds.delete(id);
@@ -204,7 +204,7 @@ export class SubscriptionsSectionComponent {
     this.subscriptionsSvc.delete(ids).subscribe((res) => {
       const error = actionError(res);
       if (error) {
-        this.toasts.error(error || 'Delete subscriptions failed');
+        this.toasts.error(error || 'No s’han pogut eliminar les subscripcions');
         return;
       }
       this.selectedSubscriptionIds.clear();
@@ -230,7 +230,7 @@ export class SubscriptionsSectionComponent {
       .subscribe((res) => {
         const error = actionError(res);
         if (error) {
-          this.toasts.error(error || 'Subscription check failed');
+          this.toasts.error(error || 'No s’ha pogut comprovar la subscripció');
           return;
         }
         this.refreshSubscriptionsWithAlert();
@@ -277,7 +277,7 @@ export class SubscriptionsSectionComponent {
       .subscribe((res) => {
         const error = actionError(res);
         if (error) {
-          this.toasts.error(error || 'Subscription check failed');
+          this.toasts.error(error || 'No s’ha pogut comprovar la subscripció');
           return;
         }
         this.refreshSubscriptionsWithAlert();
@@ -300,7 +300,7 @@ export class SubscriptionsSectionComponent {
     this.subscriptionsSvc.update(row.id, { enabled: !row.enabled }).subscribe((res) => {
       const error = actionError(res);
       if (error) {
-        this.toasts.error(error || 'Update subscription failed');
+        this.toasts.error(error || 'No s’ha pogut actualitzar la subscripció');
       }
     });
   }

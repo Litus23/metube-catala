@@ -76,7 +76,7 @@ export class SubscriptionsService {
         ? error.error.message
         : typeof error.error === 'string'
           ? error.error
-          : error.error?.msg || error.message || 'Request failed';
+          : error.error?.msg || error.message || 'Ha fallat la sol·licitud';
     return of({ status: 'error' as const, msg });
   }
 

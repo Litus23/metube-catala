@@ -1,6 +1,6 @@
 <div class="metube-section-header">
   <button type="button" class="metube-section-toggle" (click)="toggleCollapsed()" [attr.aria-expanded]="!collapsed">
-    <span>Subscriptions</span>
+    <span>Subscripcions</span>
     <fa-icon [icon]="collapsed ? faChevronRight : faChevronDown" class="metube-section-chevron" />
   </button>
 </div>
@@ -8,30 +8,30 @@
   <div class="px-2 py-3 border-bottom">
     @if (checkingAllSubscriptions) {
       <button type="button" class="btn btn-link text-decoration-none px-0 me-4" disabled>
-        <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Check all now
+        <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Comprova-les totes ara
       </button>
     } @else {
       <button type="button" class="btn btn-link text-decoration-none px-0 me-4"
         (click)="checkAllSubscriptions()"
         [disabled]="downloads.loading || cachedSubs.length === 0 || checkingSelectedSubscriptions">
-        <fa-icon [icon]="faRedoAlt" />&nbsp; Check all now
+        <fa-icon [icon]="faRedoAlt" />&nbsp; Comprova-les totes ara
       </button>
     }
     @if (checkingSelectedSubscriptions) {
       <button type="button" class="btn btn-link text-decoration-none px-0 me-4" disabled>
-        <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Check selected
+        <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Comprova la selecció
       </button>
     } @else {
       <button type="button" class="btn btn-link text-decoration-none px-0 me-4"
         (click)="checkSelectedSubscriptions()"
         [disabled]="downloads.loading || selectedSubscriptionIds.size === 0 || checkingAllSubscriptions">
-        <fa-icon [icon]="faRedoAlt" />&nbsp; Check selected
+        <fa-icon [icon]="faRedoAlt" />&nbsp; Comprova la selecció
       </button>
     }
     <button type="button" class="btn btn-link text-decoration-none px-0 me-4"
       (click)="deleteSelectedSubscriptions()"
       [disabled]="downloads.loading || selectedSubscriptionIds.size === 0">
-      <fa-icon [icon]="faTrashAlt" />&nbsp; Delete selected
+      <fa-icon [icon]="faTrashAlt" />&nbsp; Elimina la selecció
     </button>
   </div>
   <div class="overflow-auto">
@@ -43,14 +43,14 @@
               [checked]="allSubsSelected()"
               (change)="toggleSubMaster($event)"
               [disabled]="downloads.loading || cachedSubs.length === 0"
-              aria-label="Select all subscriptions" />
+              aria-label="Selecciona totes les subscripcions" />
           </th>
-          <th scope="col">Name</th>
+          <th scope="col">Nom</th>
           <th scope="col">URL</th>
-          <th scope="col" class="text-nowrap"><span class="help-title" ngbPopover="Subscriptions only — which new video titles to queue when this feed is checked. Does not affect manual downloads." triggers="click" autoClose="outside" container="body">Filter</span></th>
+          <th scope="col" class="text-nowrap"><span class="help-title" ngbPopover="Només per a subscripcions: quins títols nous es posaran en cua quan es comprovi el canal. No afecta les descàrregues manuals." triggers="click" autoClose="outside" container="body">Filtre</span></th>
           <th scope="col" class="text-nowrap">Interval (min)</th>
-          <th scope="col" class="text-nowrap">Last checked</th>
-          <th scope="col">Status</th>
+          <th scope="col" class="text-nowrap">Darrera comprovació</th>
+          <th scope="col">Estat</th>
           <th scope="col" style="width: 8rem;"></th>
         </tr>
       </thead>
@@ -62,7 +62,7 @@
                 [checked]="isSubSelected(entry[0])"
                 (change)="toggleSubSelected(entry[0])"
                 [disabled]="downloads.loading"
-                [attr.aria-label]="'Select subscription ' + entry[1].name" />
+                [attr.aria-label]="'Selecciona la subscripció ' + entry[1].name" />
             </td>
             <td>
               @if (editingNameId === entry[0]) {
@@ -73,13 +73,13 @@
                     [(ngModel)]="nameEditDraft"
                     [maxlength]="subscriptionNameMaxLength"
                     [disabled]="downloads.loading"
-                    [attr.aria-label]="'Subscription name for ' + entry[1].name" />
+                    [attr.aria-label]="'Nom de la subscripció ' + entry[1].name" />
                   <button type="button" class="btn btn-sm btn-outline-secondary"
                     (click)="saveName(entry[0])"
-                    [disabled]="downloads.loading">Save</button>
+                    [disabled]="downloads.loading">Desa</button>
                   <button type="button" class="btn btn-sm btn-outline-secondary"
                     (click)="cancelEditName()"
-                    [disabled]="downloads.loading">Cancel</button>
+                    [disabled]="downloads.loading">Cancel·la</button>
                 </div>
               } @else {
                 <div class="d-flex flex-wrap gap-1 align-items-center">
@@ -87,7 +87,7 @@
                   <button type="button" class="btn btn-link btn-sm p-0"
                     (click)="beginEditName(entry[0], entry[1].name)"
                     [disabled]="downloads.loading"
-                    ngbTooltip="Rename this subscription (display name only; does not affect the download folder)">Edit</button>
+                    ngbTooltip="Canvia el nom visible de la subscripció (no afecta la carpeta de descàrrega)">Edita</button>
                 </div>
               }
             </td>
@@ -102,10 +102,10 @@
                     [disabled]="downloads.loading" />
                   <button type="button" class="btn btn-sm btn-outline-secondary"
                     (click)="saveTitleRegex(entry[0])"
-                    [disabled]="downloads.loading">Save</button>
+                    [disabled]="downloads.loading">Desa</button>
                   <button type="button" class="btn btn-sm btn-outline-secondary"
                     (click)="cancelEditTitleRegex()"
-                    [disabled]="downloads.loading">Cancel</button>
+                    [disabled]="downloads.loading">Cancel·la</button>
                 </div>
               } @else {
                 <div class="d-flex flex-wrap gap-1 align-items-center">
@@ -114,7 +114,7 @@
                   <button type="button" class="btn btn-link btn-sm p-0"
                     (click)="beginEditTitleRegex(entry[0], entry[1].title_regex)"
                     [disabled]="downloads.loading"
-                    ngbTooltip="Edit subscription title filter (subscriptions only; not for one-off downloads)">Edit</button>
+                    ngbTooltip="Edita el filtre de títols de la subscripció (no afecta descàrregues individuals)">Edita</button>
                 </div>
               }
             </td>
@@ -130,9 +130,9 @@
               @if (entry[1].error) {
                 <span class="text-danger small">{{ entry[1].error }}</span>
               } @else if (entry[1].enabled) {
-                <span class="text-success">Active</span>
+                <span class="text-success">Activa</span>
               } @else {
-                <span class="text-secondary">Paused</span>
+                <span class="text-secondary">En pausa</span>
               }
             </td>
             <td>
@@ -140,24 +140,24 @@
                 @if (isSubscriptionChecking(entry[0])) {
                   <button type="button" class="btn btn-link btn-sm p-0 me-2"
                     disabled
-                    [attr.aria-label]="'Checking ' + entry[1].name"
-                    ngbTooltip="Checking now">
+                    [attr.aria-label]="'Comprovant ' + entry[1].name"
+                    ngbTooltip="Comprovant">
                     <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
                   </button>
                 } @else {
                   <button type="button" class="btn btn-link btn-sm p-0 me-2"
                     (click)="checkSubscriptionNow(entry[0])"
                     [disabled]="downloads.loading"
-                    [attr.aria-label]="'Check now ' + entry[1].name"
-                    ngbTooltip="Check now">
+                    [attr.aria-label]="'Comprova ara ' + entry[1].name"
+                    ngbTooltip="Comprova ara">
                     <fa-icon [icon]="faRedoAlt" />
                   </button>
                 }
                 <button type="button" class="btn btn-link btn-sm p-0 me-2"
                   (click)="toggleSubscriptionEnabled(entry[1])"
                   [disabled]="downloads.loading"
-                  [attr.aria-label]="(entry[1].enabled ? 'Pause ' : 'Resume ') + entry[1].name"
-                  [ngbTooltip]="entry[1].enabled ? 'Pause' : 'Resume'">
+                  [attr.aria-label]="(entry[1].enabled ? 'Posa en pausa ' : 'Reprèn ') + entry[1].name"
+                  [ngbTooltip]="entry[1].enabled ? 'Posa en pausa' : 'Reprèn'">
                   @if (entry[1].enabled) {
                     <fa-icon [icon]="faPause" />
                   } @else {
@@ -167,7 +167,7 @@
                 <button type="button" class="btn btn-link btn-sm p-0 text-danger"
                   (click)="deleteSubscription(entry[0])"
                   [disabled]="downloads.loading"
-                  [attr.aria-label]="'Delete subscription ' + entry[1].name">
+                  [attr.aria-label]="'Elimina la subscripció ' + entry[1].name">
                   <fa-icon [icon]="faTrashAlt" />
                 </button>
               </div>
